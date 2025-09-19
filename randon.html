@@ -1,0 +1,96 @@
+<html>
+  <head></head>
+  <style>
+    body {
+      margin: 0;
+      font-size: 20px;
+    }
+    .background {
+      width: 50%;
+      height: 500px;
+      margin: 0 auto;
+      background-color: aliceblue;
+      padding: 0 50px;
+    }
+    .showPass {
+      display: inline-block;
+      width: 50%;
+      height: 30px;
+      border: 1px solid;
+      margin: 50px 0;
+    }
+    .show {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+    .checkbox {
+      display: flex;
+      gap: 10px;
+      flex-direction: column;
+    }
+  </style>
+  <body>
+    <div class="background">
+      <div class="show">
+        <span id="pass" class="showPass"></span>
+        <button id="btngenerat">GeneratePassword</button>
+      </div>
+      <div>
+        <span>insert Number Of Character's For Password</span>
+        <input placeholder="enter num" id="numberofchrackter" type="number" />
+        <div class="checkbox">
+          <label><input type="checkbox" id="number" />number</label>
+          <label><input type="checkbox" id="character" />character</label>
+          <label><input type="checkbox" id="symbol" />symbol</label>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      var btngenerat = document.getElementById("btngenerat");
+      var checkboxnum = document.getElementById("number");
+      var checkboxchar = document.getElementById("character");
+      var checkboxsymb = document.getElementById("symbol");
+      var numOfChar = document.getElementById("numberofchrackter");
+      var char = "abcdefghijklmnopqrstuwxyzABCDEFGHIGKLMNOPQRSTUWXYZ";
+      var num = "1234567890";
+      var symb = "!@#$%^&*?.";
+      var character = "";
+      var password = document.getElementById("pass");
+      var result = "";
+      function gerneratpass(item) {
+        console.log(item);
+        if (item == "") {
+          alert("enter number");
+        }
+        if (checkboxnum.checked) {
+          result += num.charAt(Math.floor(Math.random() * num.length));
+          character += num;
+        }
+        if (checkboxchar.checked) {
+          result += char.charAt(Math.floor(Math.random() * char.length));
+          character += char;
+        }
+        if (checkboxsymb.checked) {
+          result += symb.charAt(Math.floor(Math.random() * symb.length));
+          character += symb;
+        }
+        length = item - parseInt(result.length);
+        for (var i = 0; i < length; i++) {
+          var randomIndex = Math.floor(Math.random() * character.length);
+          result += character.charAt(randomIndex);
+          console.log(result);
+        }
+        password.textContent = result;
+        result = "";
+        character = "";
+      }
+      btngenerat.addEventListener("click", function () {
+        console.log(numOfChar.value);
+        gerneratpass(numOfChar.value);
+      });
+    </script>
+  </body>
+</html>
+item

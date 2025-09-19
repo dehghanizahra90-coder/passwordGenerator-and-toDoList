@@ -1,0 +1,109 @@
+<html>
+  <head></head>
+  <style>
+    .task {
+      padding-right: 20px;
+      display: inline-block;
+      width: 15%;
+      font-size: 20px;
+    }
+  </style>
+  <body>
+    <input id="job" placeholder="enter your job" />
+    <button id="btnadd">add</button>
+    <ul id="list"></ul>
+
+    <script>
+      var input = document.getElementById("job");
+      var btnadd = document.getElementById("btnadd");
+      var list = document.getElementById("list");
+      var tasks = [];
+      nextId = 0;
+      input.focus();
+
+      function addTasks() {
+        if (input.value.trim().length <= 3) {
+          alert("enter more than 3 character");
+          input.value = "";
+          input.focus();
+          return;
+        }
+        tasks.push({
+          titile: input.value,
+          isDone: false,
+          id: nextId,
+        });
+        nextId++;
+        render();
+        save(tasks);
+        input.value = "";
+        input.focus();
+      }
+      function render() {
+        list.innerHTML = "";
+        for (var i = 0; i < tasks.length; i++) {
+          var elementLi = document.createElement("LI");
+          list.appendChild(elementLi);
+          var input = document.createElement("SPAN");
+          input.setAttribute("class", "task");
+          elementLi.appendChild(input);
+          input.textContent = tasks[i].titile;
+          var btnToggler = document.createElement("BUTTON");
+          elementLi.appendChild(btnToggler);
+          btnToggler.setAttribute("title", tasks[i].id);
+          btnToggler.textContent = tasks[i].isDone ? "unDone" : "Done";
+          btnToggler.addEventListener("click", function () {
+            taskToggler(parseInt(this.getAttribute("title")));
+          });
+          var btnRemove = document.createElement("BUTTON");
+          elementLi.appendChild(btnRemove);
+          btnRemove.textContent = "Remove";
+          btnRemove.setAttribute("title", tasks[i].id);
+          btnRemove.addEventListener("click", function () {
+            taskremove(parseInt(this.getAttribute("title")));
+          });
+        }
+      }
+      function taskToggler(item) {
+        for (var i = 0; i < tasks.length; i++) {
+          if (item === tasks[i].id) {
+            tasks[i].isDone = !tasks[i].isDone;
+          }
+        }
+        render();
+        save();
+      }
+      function taskremove(item) {
+        for (var i = 0; i < tasks.length; i++) {
+          if (item === tasks[i].id) {
+            tasks.splice(i, 1);
+          }
+        }
+        render();
+        save();
+      }
+      function save(item) {
+        localStorage.setItem("mytasks", JSON.stringify(tasks));
+        localStorage.setItem("nextId", nextId);
+      }
+      function load() {
+        var saveData = localStorage.getItem("mytasks");
+        var saveNextId = localStorage.getItem("nextId");
+        if (saveData != null && saveData != undefined) {
+          tasks = JSON.parse(saveData);
+        }
+        if (saveNextId != null && saveNextId != undefined) {
+          nextId = JSON.parse(saveNextId);
+        }
+      }
+      load();
+      render();
+      btnadd.addEventListener("click", addTasks);
+      input.addEventListener("keydown", function (e) {
+        if (e.key == "Enter") {
+          addTasks();
+        }
+      });
+    </script>
+  </body>
+</html>
